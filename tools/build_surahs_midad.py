@@ -171,6 +171,12 @@ T = {
 }
 
 
+# Surah pages refer to the Person defined on the home page; give the reference a type and name
+# so it still reads as a complete entity when the page is parsed on its own.
+PERSON_REF = {"@type": "Person", "@id": SITE + "/#person", "name": "محمد صديق المنشاوي",
+              "alternateName": "Muhammad Siddiq Al-Minshawi"}
+
+
 def head(lang, title, desc, url, ld, other_path, ar_url, en_url):
     """other_path: the same page in the other language, inside this site copy."""
     t, e = T[lang], html.escape
@@ -205,6 +211,8 @@ def head(lang, title, desc, url, ld, other_path, ar_url, en_url):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(t['site'])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{SITE}/images/og-minshawi.jpg">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {THEME_HEAD}
@@ -265,9 +273,9 @@ def surah_page(s, prev, nxt):
             {"@type": "ListItem", "position": 2, "name": "فهرس السور", "item": SITE + "/surah/"},
             {"@type": "ListItem", "position": 3, "name": f"سورة {ar}", "item": url}]},
         {"@type": "AudioObject", "name": f"سورة {ar} - المصحف المرتل - محمد صديق المنشاوي", "contentUrl": m_url,
-         "encodingFormat": "audio/mpeg", "inLanguage": "ar", "byArtist": {"@id": SITE + "/#person"}},
+         "encodingFormat": "audio/mpeg", "inLanguage": "ar", "byArtist": PERSON_REF},
         {"@type": "AudioObject", "name": f"سورة {ar} - المصحف المجود - محمد صديق المنشاوي", "contentUrl": j_url,
-         "encodingFormat": "audio/mpeg", "inLanguage": "ar", "byArtist": {"@id": SITE + "/#person"}}]}
+         "encodingFormat": "audio/mpeg", "inLanguage": "ar", "byArtist": PERSON_REF}]}
 
     def nav(o, cls, label):
         return f'<a class="{cls}" href="/surah/{o["slug"]}/"><small>{label}</small>سورة {o["ar"]}</a>' if o else ""
@@ -319,9 +327,9 @@ def surah_page_en(s, prev, nxt):
             {"@type": "ListItem", "position": 2, "name": "All surahs", "item": SITE + "/en/surah/"},
             {"@type": "ListItem", "position": 3, "name": f"Surah {en}", "item": url}]},
         {"@type": "AudioObject", "name": f"Surah {en} - Murattal - Muhammad Siddiq Al-Minshawi", "contentUrl": m_url,
-         "encodingFormat": "audio/mpeg", "inLanguage": "ar", "byArtist": {"@id": SITE + "/#person"}},
+         "encodingFormat": "audio/mpeg", "inLanguage": "ar", "byArtist": PERSON_REF},
         {"@type": "AudioObject", "name": f"Surah {en} - Mujawwad - Muhammad Siddiq Al-Minshawi", "contentUrl": j_url,
-         "encodingFormat": "audio/mpeg", "inLanguage": "ar", "byArtist": {"@id": SITE + "/#person"}}]}
+         "encodingFormat": "audio/mpeg", "inLanguage": "ar", "byArtist": PERSON_REF}]}
 
     def nav(o, cls, label):
         return f'<a class="{cls}" href="/en/surah/{o["slug"]}/"><small>{label}</small>Surah {e(o["en"])}</a>' if o else ""
@@ -416,7 +424,8 @@ def page_404():
     page = head("ar", title, "", f"{SITE}/", {"@context": "https://schema.org", "@type": "WebPage", "name": title},
                 f"/en/", f"{SITE}/", f"{SITE}/en/")
     # Not a real page: no canonical / alternates / description, and keep it out of search results.
-    page = re.sub(r'<meta name="description"[^>]*>\n|<link rel="(canonical|alternate)"[^>]*>\n', "", page)
+    page = re.sub(r'<meta (name|property)="(description|og:description|og:url|twitter:description)"[^>]*>\n'
+                  r'|<link rel="(canonical|alternate)"[^>]*>\n', "", page)
     page = page.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
     # The old /test/ preview copy is gone: send its links to the same page on the main site.
     page = page.replace("<title>", "<script>if(/^\\/test(\\/|$)/.test(location.pathname))"

@@ -2422,9 +2422,11 @@ function renderSurahs(filter = '') {
     const card = document.createElement('div');
     card.className = 'surah-card';
     card.dataset.num = s.num;
+    // Built by concatenation so crawlers don't read the template text as a URL (GSC listed it as a 404).
+    const surahHref = (isEnglish() ? '/en' : '') + '/surah/' + surahSlug(s) + '/';
     card.innerHTML = `
       <div class="surah-num">${localNum(s.num)}</div>
-      <a class="surah-info" href="${isEnglish() ? '/en' : ''}/surah/${surahSlug(s)}/">
+      <a class="surah-info" href="${surahHref}">
         <span class="surah-name">${s.ar}</span>
         <span class="surah-name-en">${s.en}</span>
       </a>
