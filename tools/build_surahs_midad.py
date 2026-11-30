@@ -447,6 +447,83 @@ def page_404():
 """ + footer("ar")
 
 
+PRIVACY = {
+    "ar": {
+        "title": "سياسة الخصوصية",
+        "updated": "آخر تحديث: ٣٠ نوفمبر ٢٠٢٦",
+        "desc": "سياسة الخصوصية لموقع وتطبيق الشيخ محمد صديق المنشاوي: لا حسابات ولا إعلانات ولا تتبّع.",
+        "body": """
+<p>باختصار: لا توجد حسابات ولا إعلانات ولا تتبّع. لا نجمع بياناتك الشخصية، ولا نبيعها، ولا نشاركها مع أحد. تنطبق هذه السياسة على موقع elminshawy.net وعلى تطبيق «المنشاوي» لأجهزة آيفون وأندرويد.</p>
+<h2>تطبيق المنشاوي</h2>
+<ul>
+<li><b>الموقع الجغرافي:</b> لا يُطلب إلا عند الضغط على «حدّد موقعي»، ويُستخدم فقط لحساب مواقيت الصلاة واتجاه القبلة. الحساب يتم على جهازك ويُحفظ عليه وحده، ولا يصل إلينا. لمعرفة اسم مدينتك يرسل التطبيق الموقع إلى خدمة الخرائط المدمجة في نظام جهازك (Apple على آيفون وGoogle على أندرويد) وفق سياسة كل منهما.</li>
+<li><b>البوصلة:</b> تُقرأ من حسّاس الجهاز أثناء فتح صفحة القبلة فقط، ولا تُحفظ ولا تُرسل.</li>
+<li><b>التحميلات والإعدادات:</b> التلاوات التي تحمّلها، واختياراتك (الثيم واللغة وآخر مكان استماع)، محفوظة على جهازك فقط وتُحذف بحذف التطبيق.</li>
+<li><b>تشغيل الصوت:</b> تُشغَّل التلاوات من خوادم mp3quran.net، والإذاعة من خادم بث إذاعة القرآن الكريم. هذه الخوادم ترى عنوان IP الخاص بجهازك كأي اتصال بالإنترنت.</li>
+</ul>
+<h2>الموقع الإلكتروني</h2>
+<ul>
+<li>نستخدم إحصاءات Cloudflare Web Analytics لمعرفة عدد الزيارات. لا تستخدم ملفات تعريف الارتباط (كوكيز) ولا تتبعك بين المواقع.</li>
+<li>يحفظ متصفحك اختيارك للوضع الليلي وآخر مكان استماع على جهازك فقط.</li>
+</ul>
+<h2>الأطفال</h2>
+<p>لا نجمع بيانات من أي مستخدم، بمن فيهم الأطفال.</p>
+<h2>التغييرات</h2>
+<p>إذا تغيّرت هذه السياسة سننشر النسخة الجديدة هنا مع تاريخ التحديث.</p>
+""",
+    },
+    "en": {
+        "title": "Privacy policy",
+        "updated": "Last updated: 30 November 2026",
+        "desc": "Privacy policy for the Sheikh Muhammad Siddiq Al-Minshawi website and app: no accounts, no ads, no tracking.",
+        "body": """
+<p>In short: no accounts, no ads, no tracking. We do not collect, sell or share your personal data. This policy covers the elminshawy.net website and the Al-Minshawi app for iPhone and Android.</p>
+<h2>The Al-Minshawi app</h2>
+<ul>
+<li><b>Location:</b> asked for only when you tap “Use my location”, and used only to work out prayer times and the Qibla direction. This happens on your device, is stored only there, and never reaches us. To show your city’s name, the app sends the location to your device’s built-in map service (Apple on iPhone, Google on Android) under their own policies.</li>
+<li><b>Compass:</b> read from your device’s sensor only while the Qibla screen is open. It is not stored or sent.</li>
+<li><b>Downloads and settings:</b> recitations you download and your choices (theme, language, where you stopped listening) stay on your device and are removed when you delete the app.</li>
+<li><b>Audio:</b> recitations play from mp3quran.net servers and the radio from the Quran Radio stream server. Like any internet connection, these servers see your device’s IP address.</li>
+</ul>
+<h2>The website</h2>
+<ul>
+<li>We use Cloudflare Web Analytics to count visits. It uses no cookies and does not track you across sites.</li>
+<li>Your browser keeps your dark-mode choice and where you stopped listening on your device only.</li>
+</ul>
+<h2>Children</h2>
+<p>We collect no data from anyone, children included.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we will publish the new version here with its date.</p>
+""",
+    },
+}
+
+
+POLICY_CSS = (".policy{padding-top:28px;padding-bottom:48px}.policy .sub{display:block}"
+              ".policy h2{font:700 1.35rem/1.4 'Thmanyah Serif Display',serif;margin:34px 0 8px}"
+              ".policy p,.policy li{color:var(--fg-2)}.policy ul{padding-inline-start:1.2em;margin-top:6px}"
+              ".policy li{margin-top:6px}")
+
+
+def privacy_page(lang):
+    d = PRIVACY[lang]
+    ar_url, en_url = f"{SITE}/privacy/", f"{SITE}/en/privacy/"
+    url = ar_url if lang == "ar" else en_url
+    other = "/en/privacy/" if lang == "ar" else "/privacy/"
+    title = f"{d['title']} · {T[lang]['logo']}"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url}
+    page = head(lang, title, d["desc"], url, ld, other, ar_url, en_url)
+    page = page.replace("</head>", "<style>" + POLICY_CSS + "</style>\n</head>", 1)
+    return page + f"""<main>
+  <div class="wrap policy">
+    <h1>{d['title']}</h1>
+    <p class="sub">{d['updated']}</p>
+    {d['body'].strip()}
+  </div>
+</main>
+""" + footer(lang)
+
+
 def main():
     surahs = load_surahs()
     for i, s in enumerate(surahs):
@@ -457,6 +534,8 @@ def main():
     write(os.path.join(OUT_DIR_EN, "index.html"), index_page_en(surahs))
     print("wrote", OUT_DIR, "and", OUT_DIR_EN, "(230 pages)")
     write(os.path.join(ROOT, "404.html"), page_404())
+    write(os.path.join(ROOT, "privacy", "index.html"), privacy_page("ar"))
+    write(os.path.join(ROOT, "en", "privacy", "index.html"), privacy_page("en"))
     write(os.path.join(ROOT, "sitemap.xml"), sitemap(surahs))
     print("wrote 404.html and sitemap.xml")
 
