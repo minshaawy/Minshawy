@@ -459,7 +459,7 @@ PRIVACY = {
 <li><b>الموقع الجغرافي:</b> لا يُطلب إلا عند الضغط على «حدّد موقعي»، ويُستخدم فقط لحساب مواقيت الصلاة واتجاه القبلة. الحساب يتم على جهازك ويُحفظ عليه وحده، ولا يصل إلينا. لمعرفة اسم مدينتك يرسل التطبيق الموقع إلى خدمة الخرائط المدمجة في نظام جهازك (Apple على آيفون وGoogle على أندرويد) وفق سياسة كل منهما.</li>
 <li><b>البوصلة:</b> تُقرأ من حسّاس الجهاز أثناء فتح صفحة القبلة فقط، ولا تُحفظ ولا تُرسل.</li>
 <li><b>التحميلات والإعدادات:</b> التلاوات التي تحمّلها، واختياراتك (الثيم واللغة وآخر مكان استماع)، محفوظة على جهازك فقط وتُحذف بحذف التطبيق.</li>
-<li><b>تشغيل الصوت:</b> تُشغَّل التلاوات من خوادم mp3quran.net، والإذاعة من خادم بث إذاعة القرآن الكريم. هذه الخوادم ترى عنوان IP الخاص بجهازك كأي اتصال بالإنترنت.</li>
+<li><b>تشغيل الصوت:</b> تُشغَّل التلاوات من خوادم mp3quran.net، والمرتل الجديد من موقعنا elminshawy.net، والإذاعة من خادم بث إذاعة القرآن الكريم. هذه الخوادم ترى عنوان IP الخاص بجهازك كأي اتصال بالإنترنت.</li>
 </ul>
 <h2>الموقع الإلكتروني</h2>
 <ul>
@@ -483,7 +483,7 @@ PRIVACY = {
 <li><b>Location:</b> asked for only when you tap “Use my location”, and used only to work out prayer times and the Qibla direction. This happens on your device, is stored only there, and never reaches us. To show your city’s name, the app sends the location to your device’s built-in map service (Apple on iPhone, Google on Android) under their own policies.</li>
 <li><b>Compass:</b> read from your device’s sensor only while the Qibla screen is open. It is not stored or sent.</li>
 <li><b>Downloads and settings:</b> recitations you download and your choices (theme, language, where you stopped listening) stay on your device and are removed when you delete the app.</li>
-<li><b>Audio:</b> recitations play from mp3quran.net servers and the radio from the Quran Radio stream server. Like any internet connection, these servers see your device’s IP address.</li>
+<li><b>Audio:</b> recitations play from mp3quran.net servers, the New Murattal from our own site elminshawy.net, and the radio from the Quran Radio stream server. Like any internet connection, these servers see your device’s IP address.</li>
 </ul>
 <h2>The website</h2>
 <ul>
